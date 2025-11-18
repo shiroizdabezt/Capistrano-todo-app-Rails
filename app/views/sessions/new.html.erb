@@ -1,0 +1,25 @@
+<div style="width: 300px; margin: 50px auto;">
+  <h2>Đăng nhập</h2>
+
+  <% if flash[:alert] %>
+    <p style="color: red;"><%= flash[:alert] %></p>
+  <% end %>
+
+  <%= form_with(scope: :session, url: login_path, local: true, data: { turbo: false }) do |f| %>
+    <div>
+      <%= f.label :email %><br>
+      <%= f.email_field :email, required: true %>
+    </div>
+    <br>
+    <div>
+      <%= f.label :password, "Mật khẩu" %><br>
+      <%= f.password_field :password, required: true %>
+    </div>
+    <br>
+    <div>
+      <%= f.submit "Đăng nhập" %>
+    </div>
+  <% end %>
+
+  <p>Chưa có tài khoản? <%= link_to "Đăng ký ngay!", signup_path %></p>
+</div>

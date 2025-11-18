@@ -1,0 +1,37 @@
+<div style="width: 300px; margin: 50px auto;">
+  <h2>Đăng ký</h2>
+
+  <%= form_with(model: @user, local: true, data: { turbo: false }) do |f| %>
+    <% if @user.errors.any? %>
+      <div style="color: red;">
+        <h4>Lỗi:</h4>
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :email %><br>
+      <%= f.email_field :email, required: true %>
+    </div>
+    <br>
+    <div>
+      <%= f.label :password, "Mật khẩu" %><br>
+      <%= f.password_field :password, required: true %>
+    </div>
+    <br>
+    <div>
+      <%= f.label :password_confirmation, "Xác nhận mật khẩu" %><br>
+      <%= f.password_field :password_confirmation, required: true %>
+    </div>
+    <br>
+    <div>
+      <%= f.submit "Tạo tài khoản" %>
+    </div>
+  <% end %>
+
+  <p>Đã có tài khoản? <%= link_to "Đăng nhập", login_path %></p>
+</div>

@@ -1,0 +1,60 @@
+<div style="width: 500px; margin: 30px auto;">
+  <!-- Thông báo chung (Notice/Alert) -->
+  <% if flash[:notice] %>
+    <p style="color: green;"><%= flash[:notice] %></p>
+  <% end %>
+  <% if flash[:alert] %>
+    <p style="color: red;"><%= flash[:alert] %></p>
+  <% end %>
+
+  <!-- Thông tin User và Đăng xuất -->
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h3>Chào, <%= current_user.email %>!</h3>
+    <%= button_to "Đăng xuất", logout_path, method: :delete, data: { turbo: false } %>
+  </div>
+
+  <hr>
+
+  <!-- Form tạo Todo mới -->
+  <h4>Thêm việc mới</h4>
+  <%= form_with(model: @todo, url: todos_path) do |f| %>
+    <% if @todo.errors.any? %>
+      <div style="color: red;">
+        <ul>
+          <% @todo.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    
+    <%= f.label :title, "Tên việc:" %>
+    <%= f.text_field :title, style: "width: 300px;" %>
+    <%= f.submit "Thêm" %>
+  <% end %>
+
+  <hr>
+
+  <!-- Danh sách Todos -->
+  <h2>Việc cần làm</h2>
+  <div id="todos">
+    <% @todos.each do |todo| %>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+        
+        <!-- Checkbox để Cập nhật (Hoàn thành) -->
+        <%= form_with(model: todo, url: todo_path(todo), method: :patch) do |f| %>
+          <%= f.check_box :completed, { onchange: "this.form.submit();" } %>
+        <% end %>
+
+        <!-- Tiêu đề (gạch ngang nếu đã hoàn thành) -->
+        <span style="<%= 'text-decoration: line-through; color: #888;' if todo.completed? %>">
+          <%= todo.title %>
+        </span>
+
+        <!-- Nút Xóa -->
+        <%= button_to "Xóa", todo_path(todo), method: :delete, style: "margin-left: auto;" %>
+      </div>
+    <% end %>
+  </div>
+
+</div>
