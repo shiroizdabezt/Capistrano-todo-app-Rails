@@ -32,8 +32,23 @@ test:
   <<: *default
   database: todo_app_test
 
+# production:
+#   <<: *default
+#   database: todo_app_production
+#   username: tester
+#   password: <%= ENV["TODO_APP_DATABASE_PASSWORD"] %>
+
 production:
-  <<: *default
-  database: todo_app_production
+  adapter: postgresql
+  encoding: unicode
+  database: todo_app_development
   username: tester
-  password: <%= ENV["TODO_APP_DATABASE_PASSWORD"] %>
+  # Sử dụng cú pháp ERB để đọc biến môi trường DB_PASSWORD
+  password: 123
+  host: 172.16.4.15
+  port: 6432              # QUAN TRỌNG: Port của PgBouncer
+  pool: 5                 # Rails pool size
+  variables:
+    statement_timeout: 5000
+  # Tắt prepared statements nếu PgBouncer đang chạy chế độ Transaction Pooling
+  prepared_statements: false 

@@ -24,6 +24,8 @@ gem "bcrypt", "~> 3.1.7"
 gem "passenger", ">= 5.0.25", require: "phusion_passenger/rack_handler"
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
+gem 'stringio', '3.0.1'
+
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -55,6 +57,10 @@ group :development do
   gem "capistrano-rails", "~> 1.6"
   gem "capistrano-passenger", "~> 0.2.0"
   gem "capistrano-rvm"
+
+    # --- QUAN TRỌNG: BẮT BUỘC NẾU DÙNG SSH KEY LOẠI ED25519 ---
+  gem "ed25519", ">= 1.2", "< 2.0"
+  gem "bcrypt_pbkdf", ">= 1.0", "< 2.0"
 end
 
 group :test do

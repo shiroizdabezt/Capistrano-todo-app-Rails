@@ -59,3 +59,6 @@
 #     auth_methods: %w(publickey password)
 #     # password: "please use keys"
 #   }
+server "192.168.122.143", user: "ubuntu", roles: %w{app db web}, ssh_options: {
+  verify_host_key: :never 
+}
