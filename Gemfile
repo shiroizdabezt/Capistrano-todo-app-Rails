@@ -24,7 +24,7 @@ gem "bcrypt", "~> 3.1.7"
 gem "passenger", ">= 5.0.25", require: "phusion_passenger/rack_handler"
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
-gem 'stringio', '3.0.1'
+gem 'stringio', '3.1.9'
 
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
