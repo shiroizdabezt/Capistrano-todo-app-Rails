@@ -53,7 +53,7 @@ group :development do
 
   # Highlight the fine-grained location where an error occurred [https://github.com/ruby/error_highlight]
   gem "error_highlight", ">= 0.4.0", platforms: [ :ruby ]
-  gem "capistrano", "~> 3.17"
+  gem "capistrano", "~> 3.20"
   gem "capistrano-rails", "~> 1.6"
   gem "capistrano-passenger", "~> 0.2.0"
   gem "capistrano-rvm"
